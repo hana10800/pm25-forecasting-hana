@@ -1,0 +1,21 @@
+# PM2.5 forecasting - Part 2 - XGBoost (G8)
+# Python version used to produce the results:
+#   Python 3.14.6 (Anaconda, Windows 11)
+# Install with:
+#   pip install -r requirements.txt
+
+pandas==3.0.3
+numpy==2.4.6
+scikit-learn==1.9.0
+xgboost==3.4.1
+matplotlib==3.11.0
+scipy==1.18.0
+joblib==1.5.3
+
+# documents and notebook (needed to rebuild the report, slides and notebook)
+python-docx==1.2.0
+python-pptx==1.0.2
+nbformat==5.10.4
+nbconvert==7.17.1
+ipykernel==6.31.0
+jupyter-client==8.9.1

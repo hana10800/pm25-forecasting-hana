@@ -1,0 +1,44 @@
+{
+  "n_rows_total": 40393,
+  "n_cols_official": 17,
+  "date_min": "2016-11-25",
+  "date_max": "2026-04-06",
+  "n_stations_id": 80,
+  "n_station_names": 76,
+  "n_dates": 2298,
+  "set_counts": {
+    "validation": 27640,
+    "test": 9221,
+    "training": 3532
+  },
+  "fold_counts": {
+    "-1": 12753,
+    "0": 3433,
+    "1": 4215,
+    "2": 6005,
+    "3": 6140,
+    "4": 7847
+  },
+  "n_dev_rows": 31172,
+  "n_test_rows": 9221,
+  "n_dev_usable": 20409,
+  "n_test_usable": 6457,
+  "n_dev_no_next_day": 10763,
+  "n_test_no_next_day": 2764,
+  "n_dev_border_rows_removed": 29,
+  "dev_date_min": "2016-11-25",
+  "dev_date_max": "2024-12-31",
+  "test_date_min": "2025-01-01",
+  "test_date_max": "2026-04-06",
+  "duplicates_id_date": 0,
+  "missing_base_features": {
+    "AOD": 0,
+    "NO2": 2407,
+    "CO": 2407,
+    "O3": 2448,
+    "temperature_celsius": 0,
+    "pressure_mb": 0,
+    "wind_u": 0,
+    "wind_v": 0
+  }
+}

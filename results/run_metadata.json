@@ -1,0 +1,190 @@
+{
+  "seed": 42,
+  "python": "3.14.6",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "scikit_learn": "1.9.0",
+  "xgboost": "3.4.1",
+  "matplotlib": "3.11.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "cpu_count": 8,
+  "official_data_files": [
+    "shared_cleaned_dataset.csv",
+    "folds_temporal.json",
+    "folds_spatial.json",
+    "folds_standard.json"
+  ],
+  "features": [
+    "AOD",
+    "NO2",
+    "CO",
+    "O3",
+    "temperature_celsius",
+    "pressure_mb",
+    "wind_u",
+    "wind_v",
+    "wind_speed",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "AOD_lag_1",
+    "pm25_lag_1",
+    "pm25_lag_2",
+    "pm25_lag_3",
+    "pm25_lag_7",
+    "pm25_past_mean_3",
+    "pm25_past_mean_7",
+    "pm25_past_std_7"
+  ],
+  "feature_groups": {
+    "AOD": [
+      "AOD"
+    ],
+    "NO2_CO_O3": [
+      "NO2",
+      "CO",
+      "O3"
+    ],
+    "meteorological": [
+      "temperature_celsius",
+      "pressure_mb",
+      "wind_u",
+      "wind_v",
+      "wind_speed"
+    ],
+    "calendar": [
+      "day_of_year_sin",
+      "day_of_year_cos"
+    ],
+    "lag_rolling": [
+      "AOD_lag_1",
+      "pm25_lag_1",
+      "pm25_lag_2",
+      "pm25_lag_3",
+      "pm25_lag_7",
+      "pm25_past_mean_3",
+      "pm25_past_mean_7",
+      "pm25_past_std_7"
+    ]
+  },
+  "target_definition": "observed PM2.5 (teacher column `target`) of the same station id on the next calendar day (J+1)",
+  "baseline_params": {
+    "n_estimators": 100,
+    "learning_rate": 0.3,
+    "max_depth": 6,
+    "subsample": 1.0
+  },
+  "search_space": {
+    "n_estimators": [
+      100,
+      200,
+      500
+    ],
+    "learning_rate": [
+      0.01,
+      0.05,
+      0.1,
+      0.3
+    ],
+    "max_depth": [
+      3,
+      6,
+      9
+    ],
+    "subsample": [
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ]
+  },
+  "top3_configs": {
+    "top1": {
+      "n_estimators": 500,
+      "learning_rate": 0.01,
+      "max_depth": 3,
+      "subsample": 1.0
+    },
+    "top2": {
+      "n_estimators": 500,
+      "learning_rate": 0.01,
+      "max_depth": 3,
+      "subsample": 0.9
+    },
+    "top3": {
+      "n_estimators": 500,
+      "learning_rate": 0.01,
+      "max_depth": 3,
+      "subsample": 0.8
+    }
+  },
+  "selected_config_id": "top1",
+  "selected_params": {
+    "n_estimators": 500,
+    "learning_rate": 0.01,
+    "max_depth": 3,
+    "subsample": 1.0
+  },
+  "search_seconds": 301.75764609999896,
+  "total_seconds": 645.6,
+  "data_audit": {
+    "n_rows_total": 40393,
+    "n_cols_official": 17,
+    "date_min": "2016-11-25",
+    "date_max": "2026-04-06",
+    "n_stations_id": 80,
+    "n_station_names": 76,
+    "n_dates": 2298,
+    "set_counts": {
+      "validation": 27640,
+      "test": 9221,
+      "training": 3532
+    },
+    "fold_counts": {
+      "-1": 12753,
+      "0": 3433,
+      "1": 4215,
+      "2": 6005,
+      "3": 6140,
+      "4": 7847
+    },
+    "n_dev_rows": 31172,
+    "n_test_rows": 9221,
+    "n_dev_usable": 20409,
+    "n_test_usable": 6457,
+    "n_dev_no_next_day": 10763,
+    "n_test_no_next_day": 2764,
+    "n_dev_border_rows_removed": 29,
+    "dev_date_min": "2016-11-25",
+    "dev_date_max": "2024-12-31",
+    "test_date_min": "2025-01-01",
+    "test_date_max": "2026-04-06",
+    "duplicates_id_date": 0,
+    "missing_base_features": {
+      "AOD": 0,
+      "NO2": 2407,
+      "CO": 2407,
+      "O3": 2448,
+      "temperature_celsius": 0,
+      "pressure_mb": 0,
+      "wind_u": 0,
+      "wind_v": 0
+    }
+  },
+  "test_metrics": {
+    "rmse": 5.5489886400667165,
+    "mae": 3.576804028247764,
+    "r2": 0.31483795331238373,
+    "mape": 92.0068443289652
+  },
+  "test_extras": {
+    "bias_mean_error": -0.07345196046682513,
+    "median_abs_error": 2.5420842792676837,
+    "n_test_obs_above_25": 198,
+    "n_test_obs_above_50": 4,
+    "prediction_min": 1.3260644674301147,
+    "prediction_max": 24.557594299316406
+  },
+  "model_file_size_bytes": 586302,
+  "n_trees_in_booster": 500
+}

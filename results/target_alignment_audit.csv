@@ -1,0 +1,17 @@
+section,check,value
+structure,rows,40393.0
+structure,columns,17.0
+structure,duplicate_id_date_rows,0.0
+structure,duplicate_sensor_name_date_rows,2.0
+structure,station_ids,80.0
+structure,station_names,76.0
+structure,rows_set_training_fold_minus1,3532.0
+structure,rows_set_test_fold_minus1,9221.0
+structure,rows_validation_with_fold_minus1,0.0
+structure,share_rows_with_exact_next_day_row,0.6657589186245142
+vs_raw_pm25,matched_same_day_rows,40393.0
+vs_raw_pm25,corr_target_vs_same_day_pm25,0.9999995106352921
+vs_raw_pm25,share_exact_equal_same_day,0.9971282152848265
+vs_raw_pm25,matched_next_day_rows,36945.0
+vs_raw_pm25,corr_target_vs_next_day_pm25,0.2744192683470955
+vs_raw_pm25,share_exact_equal_next_day,0.02024631208553255
